@@ -1,0 +1,41 @@
+{
+  "_comment": "故障文档 frontmatter 字段示例。键以下划线开头的为字段说明，写入实际故障文档时不要保留 _comment / _required / _optional / _enum / _format 这些注释字段。",
+
+  "_required_fields": ["title", "date", "severity", "modules", "status"],
+
+  "title": "用户登录后偶发被踢出，session 在并发请求下被错误覆盖",
+  "_title_note": "一句话概括 bug，建议 < 60 字。同时也是 markdown 文档的 H1 标题。",
+
+  "date": "2026-04-22",
+  "_date_format": "YYYY-MM-DD（修复完成日期，不是发现日期；发现日期请填到 markdown 的「时间线」段）",
+
+  "severity": "P1",
+  "_severity_enum": {
+    "P0": "紧急 — 主链路不可用、影响所有用户、数据损坏、安全问题",
+    "P1": "高 — 影响多数用户或核心功能、有 workaround",
+    "P2": "中 — 影响少数用户或非核心功能",
+    "P3": "低 — 体验问题、边角场景"
+  },
+
+  "modules": ["auth", "session"],
+  "_modules_note": "涉及模块/子系统数组。命名应与代码仓库的目录约定一致（如 src/auth/ → auth）。一个 bug 跨多模块时全部列出。",
+
+  "status": "fixed",
+  "_status_enum": {
+    "open": "已记录但尚未开始修复",
+    "fixing": "修复进行中",
+    "fixed": "已修复并上线（默认值）"
+  },
+
+  "fix-pr": "https://github.com/example-org/example-app/pull/812",
+  "_fix-pr_note": "可选。修复 PR 的完整 URL，便于 Index 直接跳转。",
+
+  "related-issue": "https://github.com/example-org/example-app/issues/798",
+  "_related-issue_note": "可选。相关 issue/工单 URL。",
+
+  "postmortem-by": "张三",
+  "_postmortem-by_note": "可选。复盘负责人。匿名或不公开时可省略。",
+
+  "tags": ["race-condition", "redis", "session"],
+  "_tags_note": "可选。技术标签，便于按类型聚类。建议从一个固定词表中选用：race-condition, regression, memory-leak, n+1, deadlock, security, config, dependency, infra, ux。"
+}
